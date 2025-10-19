@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng 20/10</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="falling-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+        <div class="card-closed">
+            <div class="decorations">
+                <p class="title">Mừng ngày 20/10</p>
+                <p class="instruction">Bấm vào đây để mở thiệp</p>
+            </div>
+        </div>
+        <div class="card-opened">
+            <img src="hoa.png" alt="Bông hoa" class="flower-image">
+            <div class="letter-content">
+                <h2>Gửi Cô,</h2>
+                <p>
+                    Nhân ngày Phụ nữ Việt Nam 20/10, em chúc Cô luôn luôn vui vẻ, mạnh khỏe, hạnh phúc và gặt hái được nhiều thành công trong sự nghiệp cũng như trong cuộc sống.
+                </p>
+                <p class="signature">
+                    Chúc Cô 20/10 luôn luôn vui vẻ
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cardContainer = document.getElementById('cardContainer');
+        cardContainer.addEventListener('click', () => {
+            cardContainer.classList.toggle('opened');
+        });
+    </script>
+
+</body>
+</html>

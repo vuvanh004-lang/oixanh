@@ -1,0 +1,154 @@
+/* Thiết lập chung cho toàn trang */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    /* HIỆU ỨNG 1: NỀN CHUYỂN ĐỘNG */
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7, #f7c9cf);
+    background-size: 400% 400%; /* Kích thước lớn để có không gian chuyển động */
+    animation: gradient-animation 15s ease infinite;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Ẩn thanh cuộn */
+}
+
+/* Định nghĩa chuyển động cho nền */
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Vùng chứa thiệp */
+.card-container {
+    position: relative;
+    width: 300px;
+    height: 420px;
+    cursor: pointer;
+    perspective: 1000px;
+    z-index: 100; /* Đưa thiệp lên trên lớp hoa rơi */
+}
+
+/* Mặt trước của thiệp */
+.card-closed {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    transform-origin: left center;
+    z-index: 10;
+}
+
+.card-closed .title {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+    border-bottom: 2px solid white;
+    padding-bottom: 10px;
+}
+
+.card-closed .instruction {
+    font-size: 16px;
+    margin-top: 20px;
+    font-style: italic;
+    /* HIỆU ỨNG 2: CHỮ NHẤP NHÁY */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Định nghĩa hiệu ứng nhấp nháy */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Nội dung bên trong thiệp */
+.card-opened {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff0f5;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s 0.5s ease-in-out;
+}
+
+/* Hiệu ứng mở thiệp */
+.card-container.opened .card-closed {
+    transform: rotateY(-180deg);
+    opacity: 0;
+}
+.card-container.opened .card-opened {
+    opacity: 1;
+    z-index: 20;
+}
+
+/* Các thành phần khác bên trong thư */
+.flower-image { max-width: 120px; margin-bottom: 15px; }
+.letter-content { text-align: center; color: #555; }
+.letter-content h2 { color: #d63384; margin-top: 0; }
+.letter-content .signature { margin-top: 20px; font-weight: bold; font-style: italic; color: #d63384; }
+
+
+/* HIỆU ỨNG 3: HOA RƠI */
+.falling-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Rất quan trọng: Cho phép click xuyên qua lớp này */
+    z-index: 99;
+}
+
+.petal {
+    position: absolute;
+    top: -20px; /* Bắt đầu ở bên trên màn hình */
+    width: 15px;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50% 0;
+    opacity: 0;
+    animation: fall 10s linear infinite;
+}
+
+/* Định nghĩa chuyển động rơi */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg); /* Rơi xuống và xoay */
+        opacity: 0;
+    }
+}
+
+/* Tạo sự khác biệt cho mỗi cánh hoa */
+.petal:nth-child(1) { left: 10%; animation-duration: 15s; animation-delay: 0s; }
+.petal:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: -5s; }
+.petal:nth-child(3) { left: 30%; animation-duration: 18s; animation-delay: -2s; }
+.petal:nth-child(4) { left: 40%; animation-duration: 12s; animation-delay: -10s; }
+.petal:nth-child(5) { left: 50%; animation-duration: 16s; animation-delay: -4s; }
+.petal:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: -8s; }
+.petal:nth-child(7) { left: 70%; animation-duration: 14s; animation-delay: -1s; }
+.petal:nth-child(8) { left: 80%; animation-duration: 10s; animation-delay: -6s; }
+.petal:nth-child(9) { left: 90%; animation-duration: 17s; animation-delay: -3s; }
+.petal:nth-child(10) { left: 5%; animation-duration: 13s; animation-delay: -7s; }
+.petal:nth-child(11) { left: 25%; animation-duration: 11s; animation-delay: -9s; }
+.petal:nth-child(12) { left: 65%; animation-duration: 14s; animation-delay: -11s; }
